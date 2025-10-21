@@ -1,0 +1,21 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'parking/css/bill.css' %}">
+{% endblock %}
+{% block content %}
+<div class="bill-container card">
+  <div class="bill-header">
+    <h3>Smart Parking - Bill</h3>
+    <div class="small-muted">Booking #{{ booking.id }}</div>
+  </div>
+  <div class="bill-row"><strong>Slot:</strong> {{ booking.slot }}</div>
+  <div class="bill-row"><strong>Vehicle:</strong> {{ booking.vehicle_type }} - {{ booking.vehicle_number }}</div>
+  <div class="bill-row"><strong>Start:</strong> {{ booking.start_time }}</div>
+  <div class="bill-row"><strong>End:</strong> {{ booking.end_time }}</div>
+  <div class="bill-total">Total: ₹{{ booking.total_amount }}</div>
+  <div class="mt-3">
+    <a href="{% url 'bill_pdf' booking.id %}" class="btn btn-primary">Download PDF</a>
+  </div>
+</div>
+{% endblock %}

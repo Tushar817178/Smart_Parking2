@@ -1,0 +1,10 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Server error{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="error-code">500</div>
+  <div class="error-message">Server error occurred</div>
+  <a href="{% url 'home' %}" class="btn btn-primary back-home">Back Home</a>
+</div>
+{% endblock %}

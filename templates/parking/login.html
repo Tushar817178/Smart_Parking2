@@ -1,0 +1,26 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'parking/css/auth.css' %}">
+{% endblock %}
+{% block content %}
+<div class="auth-wrapper card">
+  <h2 class="form-title">Login</h2>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post">{% csrf_token %}
+    <div class="form-row">
+      <label class="label">Username</label>
+      <input class="input" name="username" required>
+    </div>
+    <div class="form-row">
+      <label class="label">Password</label>
+      <input class="input" name="password" type="password" required>
+    </div>
+    <div class="form-actions mt-2">
+      <button class="btn btn-primary">Login</button>
+      <a class="small-link" href="{% url 'signup' %}">Create account</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Manage Slots{% endblock %}
+{% block content %}
+<h2>Manage Slots</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>Slot</th><th>Location</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for s in slots %}
+    <tr><td>{{ s.id }}</td><td>{{ s.slot_number }}</td><td>{{ s.location }}</td><td>{{ s.status }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

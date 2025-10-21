@@ -1,0 +1,1 @@
+.contact-page{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.contact-form{padding:1.25rem;border-radius:12px;background:var(--card)}.map-card{height:420px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}@media(max-width:992px){.contact-page{grid-template-columns:1fr}.map-card{height:300px}}

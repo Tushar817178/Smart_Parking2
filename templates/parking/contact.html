@@ -1,0 +1,22 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Contact{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'parking/css/contact.css' %}">{% endblock %}
+{% block content %}
+<section class="section container">
+  <h2>Contact Us</h2>
+  <div class="contact-page mt-3">
+    <div class="contact-form card">
+      <form method="post">{% csrf_token %}
+        <label class="label">Name</label><input class="input" name="name">
+        <label class="label">Email</label><input class="input" name="email" type="email">
+        <label class="label">Message</label><textarea class="input" name="message"></textarea>
+        <div class="mt-2"><button class="btn btn-primary">Send</button></div>
+      </form>
+    </div>
+    <div class="map-card card">
+      <img src="{% static 'parking/images/map-placeholder.jpg' %}" alt="map" style="width:100%;height:100%;object-fit:cover">
+    </div>
+  </div>
+</section>
+{% endblock %}

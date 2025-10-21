@@ -1,0 +1,27 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'parking/css/ticket.css' %}">
+{% endblock %}
+{% block content %}
+<div class="ticket card">
+  <h4>Booking #{{ booking.id }}</h4>
+  <div class="ticket-row"><strong>Slot:</strong> {{ booking.slot }}</div>
+  <div class="ticket-row"><strong>Vehicle:</strong> {{ booking.vehicle_type }} - {{ booking.vehicle_number }}</div>
+  <div class="ticket-row"><strong>Start:</strong> {{ booking.start_time }}</div>
+  <div class="ticket-row"><strong>Reserved Until:</strong> {{ booking.reserved_end_time }}</div>
+  <div class="ticket-row"><strong>Status:</strong> {{ booking.status }}</div>
+
+  {% if booking.status == 'ACTIVE' %}
+  <div class="checkout-section">
+    <form method="post" action="{% url 'checkout' booking.id %}">{% csrf_token %}
+      <button class="btn btn-primary" type="submit">Checkout Now</button>
+    </form>
+    <a href="{% url 'bill_pdf' booking.id %}" class="btn btn-outline">Download Bill (if generated)</a>
+  </div>
+  {% else %}
+  <div class="mt-2"><strong>Amount Paid:</strong> ₹{{ booking.total_amount }}</div>
+  <div class="mt-2"><strong>Checked out at:</strong> {{ booking.end_time }}</div>
+  {% endif %}
+</div>
+{% endblock %}

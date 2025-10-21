@@ -1,0 +1,18 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Sign Up{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'parking/css/auth.css' %}">
+{% endblock %}
+{% block content %}
+<div class="auth-wrapper card">
+  <h2 class="form-title">Create account</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions mt-2">
+      <button class="btn btn-primary">Sign up</button>
+      <a class="small-link" href="{% url 'login' %}">Already have an account?</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

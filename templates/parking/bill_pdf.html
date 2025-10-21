@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <style>
+    body { font-family: DejaVu Sans, sans-serif; }
+    .header { text-align:center; margin-bottom:20px; }
+    table { width:100%; border-collapse: collapse; }
+    td, th { padding:8px; border:1px solid #ddd; }
+    .total { font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Smart Parking - Bill</h2>
+    <div>Booking #{{ booking.id }}</div>
+  </div>
+  <table>
+    <tr><th>Slot</th><td>{{ booking.slot }}</td></tr>
+    <tr><th>Start</th><td>{{ booking.start_time }}</td></tr>
+    <tr><th>End</th><td>{{ booking.end_time }}</td></tr>
+    <tr class="total"><th>Total</th><td>₹{{ booking.total_amount }}</td></tr>
+  </table>
+</body>
+</html>

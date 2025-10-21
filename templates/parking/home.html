@@ -1,0 +1,33 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Home - Smart Parking{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'parking/css/home.css' %}">
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container text-center">
+    <h1>Smart Vehicle Parking Management</h1>
+    <p class="lead">Book and manage parking slots in Delhi, Noida & Greater Noida</p>
+    
+  </div>
+</section>
+
+<section class="section container">
+  <h2>Locations</h2>
+  <div class="locations mt-3">
+    <div class="location-card">
+      <h4>Delhi</h4>
+      <p>Multiple slots across central locations.</p>
+    </div>
+    <div class="location-card">
+      <h4>Noida</h4>
+      <p>Safe and secure parking near malls and offices.</p>
+    </div>
+    <div class="location-card">
+      <h4>Greater Noida</h4>
+      <p>Spacious slots with CCTV monitoring.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

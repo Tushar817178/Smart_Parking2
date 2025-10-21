@@ -1,0 +1,5 @@
+/* ticket.css */
+.ticket{max-width:700px;margin:auto;padding:22px;border-radius:12px;background:#ecf7ff;border:1px solid #cfeeff;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.ticket h4{text-align:center;color:#2c3e50;margin-bottom:14px}
+.ticket-row{margin-bottom:10px;color:#34495e}
+.checkout-section{display:flex;gap:10px;justify-content:center;margin-top:18px}

@@ -1,0 +1,10 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block content %}
+<h3>Confirm delete {{ type }}</h3>
+<p>Are you sure you want to delete {{ object }}?</p>
+<form method="post">{% csrf_token %}
+  <button class="btn btn-danger">Yes, delete</button>
+  <a href="javascript:history.back()" class="btn btn-outline">Cancel</a>
+</form>
+{% endblock %}

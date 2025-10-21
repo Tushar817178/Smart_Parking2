@@ -1,0 +1,57 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Bookings</h2>
+<form method="get" class="mb-3">
+  <input name="q" value="{{ q }}" placeholder="Search bookings" class="input">
+  <select name="status">
+    <option value="">All</option>
+    <option value="ACTIVE">Active</option>
+    <option value="COMPLETED">Completed</option>
+    <option value="CANCELLED">Cancelled</option>
+  </select>
+  <button class="btn btn-primary">Filter</button>
+</form>
+
+<form method="post">{% csrf_token %}
+  <div class="mb-2">
+    <button name="action" value="export_csv" class="btn btn-outline">Export CSV</button>
+    <button name="action" value="delete" class="btn btn-danger" onclick="return confirm('Delete selected?')">Delete</button>
+  </div>
+
+  <table class="table">
+    <thead><tr><th><input type="checkbox" id="select-all-b"></th><th>ID</th><th>User</th><th>Slot</th><th>Start</th><th>Status</th><th>Amount</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td><input type="checkbox" name="selected" value="{{ b.id }}"></td>
+        <td>{{ b.id }}</td>
+        <td>{{ b.user.username }}</td>
+        <td>{{ b.slot }}</td>
+        <td>{{ b.start_time }}</td>
+        <td>{{ b.status }}</td>
+        <td>₹{{ b.total_amount }}</td>
+        <td>
+          <a href="{% url 'admin_booking_edit' b.id %}" class="btn btn-sm btn-outline">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</form>
+
+{% if bookings.has_other_pages %}
+  <nav>
+    {% if bookings.has_previous %} <a href="?page={{ bookings.previous_page_number }}">Prev</a> {% endif %}
+    Page {{ bookings.number }} of {{ bookings.paginator.num_pages }}
+    {% if bookings.has_next %} <a href="?page={{ bookings.next_page_number }}">Next</a> {% endif %}
+  </nav>
+{% endif %}
+
+<script>
+document.getElementById('select-all-b')?.addEventListener('change', function(e){
+  const checked = e.target.checked;
+  document.querySelectorAll('input[name="selected"]').forEach(cb => cb.checked = checked);
+});
+</script>
+{% endblock %}

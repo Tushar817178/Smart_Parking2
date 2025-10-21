@@ -1,0 +1,2 @@
+.slots-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.slot-card{padding:1rem;border-radius:12px;min-height:160px}.slot-status{font-weight:800}.slot-free{background:linear-gradient(180deg,#f6fff3,#ffffff)}.slot-booked{background:linear-gradient(180deg,#fff6f6,#ffffff)}
+@media(max-width:992px){.slots-wrap{grid-template-columns:1fr}}

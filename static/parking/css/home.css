@@ -1,0 +1,5 @@
+.hero{min-height:60vh;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;background-image:url('/static/parking/images/hero-parking.jpg');background-size:cover;background-position:center;position:relative}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,21,37,0.55),rgba(6,21,37,0.25))}
+.hero .container{position:relative;z-index:2}.locations{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.location-card{background:rgba(255,255,255,0.88);padding:1.1rem;border-radius:12px;text-align:left}
+@media(max-width:992px){.locations{grid-template-columns:1fr}.hero{min-height:40vh}}

@@ -1,0 +1,50 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'parking/css/user_dashboard.css' %}">
+{% endblock %}
+{% block content %}
+<h2>Welcome, {{ user.username }}</h2>
+<div class="dashboard-grid">
+  <div>
+    <h4>Available Slots</h4>
+    <div class="slots-wrap mt-2">
+      {% for slot in slots %}
+      <div class="slot-card {% if slot.status == 'FREE' %}slot-free{% else %}slot-booked{% endif %} card">
+        <div>
+          <div class="slot-number">{{ slot.slot_number }}</div>
+          <div class="small-muted">{{ slot.location }}</div>
+        </div>
+        <div class="slot-actions">
+          {% if slot.status == 'FREE' %}
+            <a href="{% url 'book_slot' slot.id %}" class="btn btn-primary btn-sm book-btn">Book</a>
+          {% else %}
+            <span class="badge badge-booked">Booked</span>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <p>No slots available.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <aside>
+    <h4>My Bookings</h4>
+    <div class="booking-list mt-2">
+      {% for b in bookings %}
+      <div class="booking-item card">
+        <div class="ticket-row"><strong>Slot:</strong> {{ b.slot }}</div>
+        <div class="ticket-row"><strong>Start:</strong> {{ b.start_time }}</div>
+        <div class="ticket-row"><strong>Status:</strong> {{ b.status }}</div>
+        <div class="mt-2">
+          <a href="{% url 'booking_detail' b.id %}" class="btn btn-outline btn-sm">Details</a>
+        </div>
+      </div>
+      {% empty %}
+      <p>No bookings yet.</p>
+      {% endfor %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

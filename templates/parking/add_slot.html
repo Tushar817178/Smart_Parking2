@@ -1,0 +1,10 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block title %}Add Slot{% endblock %}
+{% block content %}
+<h2>Add Slot</h2>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Add</button>
+</form>
+{% endblock %}
